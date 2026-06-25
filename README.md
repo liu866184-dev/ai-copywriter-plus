@@ -1,41 +1,50 @@
-<<<<<<< HEAD
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI 图文解说提示词生成器
 
-## Getting Started
+一个个人专用的「抖音 AI 图文解说」内容生产工具。
 
-First, run the development server:
+输入真实的历史故事或世界奇闻素材，自动拆分成若干段，每段输出：
+- **字幕（解说词）**：用于配音和画面字幕
+- **配图提示词（中文）**：用于投给画图工具生成写实历史风配图
+
+## 工作流
+
+1. 粘贴【标题】+【素材正文】（建议来自百科、史料等真实来源，确保事实可靠）
+2. 点击「开始生成」
+3. 系统分段输出，每段含【字幕】和【配图】两个独立区块
+4. 逐段复制字幕去配音、逐段复制配图提示词去生图
+
+## 设计原则
+
+- **事实真实**：只基于素材改写，不编造素材中没有的人物、时间、对话、数据
+- **图文对应**：每段配图必须体现该段字幕场景
+- **人文味**：拒绝 AI 腔，像真人讲故事
+- **统一风格**：写实历史风（电影级写实、历史场景还原、厚重光影）
+- **不被打假**：素材含糊处宁可朴素也不脑补
+- **全片视觉锚点**：输出统一【视觉设定】，每张配图复用，跨图不串味
+- **首尾钩子**：第 1 段必是悬念/反常识抓眼球，最后 1 段必是金句/开放提问引互动
+- **景别轮换**：特写 / 中景 / 远景交替，避免视觉疲劳
+- **反 AI 塑料脸**：画风固定加入真实皮肤纹理、可见毛孔、胶片颗粒等关键词
+- **过审友好**：严禁血腥直白，改用侧写暗示表达战争/杀戮
+- **截断检测**：自动识别输出是否被长度截断，提示精简素材重试
+
+## 技术栈
+
+- Next.js 16（App Router）
+- React 19 + TypeScript
+- Tailwind CSS 4
+- OpenRouter API（DeepSeek V4 Flash）
+
+## 本地开发
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+在 `.env.local` 中配置：
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+OPENROUTER_API_KEY=你的 OpenRouter API Key
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-=======
-# ai-copywriter-plus
-智能生成文案
->>>>>>> c6ddfedc5a6fb7301eb7562e39cc90016d9cb06f
+打开 [http://localhost:3000](http://localhost:3000) 即可使用。

@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI 电商文案生成器",
-  description: "使用 AI 智能生成电商产品文案",
+  title: "AI 图文解说提示词生成器",
+  description: "把历史故事 / 世界奇闻素材，一键转成分段字幕与配图提示词",
 };
 
 export default function RootLayout({
